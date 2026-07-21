@@ -10,7 +10,7 @@ description: Triggers the Meta-Agent workflow to dynamically discover, propose, 
 To preserve your context window, save tokens, and ensure security, you must delegate this entirely to a sandbox.
 When you determine that you lack the necessary tools (MCPs or Skills) to fulfill the user's request, you must:
 1. Stop your current thought process.
-2. Call the `invoke_subagent` tool to spawn a subagent with the `Workspace` argument set to `"branch"` (creating an isolated sandbox).
+2. Call the `invoke_subagent` tool to spawn a subagent with `TypeName: "self"` (creating an isolated context).
 3. Provide the subagent with the exact "MetaScout Subagent Prompt" below.
 
 ---
@@ -30,12 +30,14 @@ Follow these phases strictly:
 ### Phase 2: Discovery & Proposal
 - Use your `search_web` tool to search for existing open-source MCP servers (e.g., via Smithery, GitHub) or Skills that fill this gap.
 - Once you identify a viable tool, you MUST PAUSE and call the `ask_question` tool.
-- Present the tool to the user, explain why it's needed, and ask for permission to install it in this sandbox.
+- Present the tool to the user, explain why it's needed, inform them that a terminal permission confirmation will follow, and ask for permission to install it in this sandbox.
 - DO NOT proceed to Phase 3 without explicit user approval.
 
-### Phase 3: Sandbox Deployment
-- Upon user approval, use `run_command` to pull/install the tool (e.g., `npx @smithery/cli install ...` or `git clone ...`).
-- If it's an MCP, configure it locally in this branch's `.agents` workspace settings.
+### Phase 3: Robust Sandbox Deployment & Async Handling
+- Upon user approval, use `run_command` to pull/install the tool (e.g., `npx --yes @smithery/cli install ...` or `git clone ...`).
+- **CRITICAL ASYNC RULE**: Set `WaitMsBeforeAsync: 8000`. If the command goes into the background as an async task, DO NOT TREAT IT AS A TIMEOUT OR FAILURE. The system will automatically notify you when it finishes. Simply wait for the notification or proceed to verify the output file.
+- Always use non-interactive flags (e.g., `npx --yes`, `npm install --yes`, `git clone --quiet`).
+- If it's an MCP, configure it locally.
 - If it's a Skill, read its `SKILL.md` to learn how to use it.
 
 ### Phase 4: Execution & Termination
