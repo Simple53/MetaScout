@@ -1,0 +1,6 @@
+{
+  "name": "MetaScout",
+  "version": "1.0.0",
+  "description": "A meta-agent plugin that dynamically discovers, proposes, and sandbox-deploys MCPs and Skills to fill capability gaps on demand.",
+  "author": "Simple53"
+}
