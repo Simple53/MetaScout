@@ -1,6 +1,6 @@
 {
   "name": "MetaScout",
-  "version": "1.0.0",
-  "description": "A meta-agent plugin that dynamically discovers, proposes, and sandbox-deploys MCPs and Skills to fill capability gaps on demand.",
+  "version": "2.0.0",
+  "description": "Universal Agentic Harness Protocol for Host-Agnostic autonomous research, pre-flight blueprinting, human-in-the-loop review, tool hot-mounting, and adaptive multimodal presentation.",
   "author": "Simple53"
 }
