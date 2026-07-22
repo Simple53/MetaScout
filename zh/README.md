@@ -1,32 +1,75 @@
 <p align="center">
-  <img src="../assets/metascout_logo.jpg" alt="MetaScout Logo" width="220" />
+  <img src="../assets/metascout_logo.jpg" alt="MetaScout Agent Harness Logo" width="220" />
 </p>
 
-# MetaScout (工具星探 / 能力编排器 V2.0.0)
+# MetaScout Agent Harness (标准 AI 代理鞍具架构 V2.1.0)
 
-[English Version](../README.md) | [Release v2.0.0](https://github.com/Simple53/MetaScout/releases/tag/v2.0.0)
+[English Version](../README.md) | [Release v2.1.0](https://github.com/Simple53/MetaScout/releases/tag/v2.1.0)
 
-> **动态工具编排的终极探索：** 一个突破性的“元智能体 (Meta-Agent)”插件。当主 Agent 遇到能力短板时，自动去全网检索 MCP 或 Skill，在便携隔离环境中热插拔部署，生成高端 HTML/PPT 报告，并在完成后评估工具保留复用价值。
-
----
-
-## 🌟 V2.0.0 核心特色
-
-- **🎯 子代理交互直达 (Direct Routing)**：子智能体提案直接推送到主对话界面，无需用户手动点开子界面面板操作。
-- **📦 便携隔离环境 (Zero C-Drive Pollution)**：强制使用 `uv` 隔离环境、`docker` 容器或本地工作区 `./tools/` 目录，**绝对不写入 C 盘系统全局包**或污染系统路径。
-- **📊 丰富报告产出 (HTML & PPT)**：除了 Markdown 外，自动生成现代响应式 HTML 网页报告（含毛玻璃与暗黑风设计），并支持按需自动构建 PowerPoint (`.pptx`) 演示文稿。
-- **♻️ 工具保留与复用机制 (Tool Retention Audit)**：沙盒销毁前主动询问用户：“该工具是否有长期保留价值？”。若确认保留，自动转存至全局插件库 (`~/.gemini/config/plugins/`) 供后续复用。
-- **🎨 简约扁平 Logo 与中英文文档重构**：全线更新极简矢量风格品牌 Logo 与双语完整使用说明。
+> **标准 Agent Harness 运行鞍具架构：** 一个为大语言模型 Agent 打造的高级运行封装、环境隔离、工具热插拔、安全路由拦截与多格式产出校验 Harness 框架。
 
 ---
 
-## 🔄 5 阶段核心工作流
+## 🏛️ 什么是 Agent Harness？
 
-1. **能力审计 (Capability Audit)**：自动盘点现有能力并锁定局部工作区。
-2. **发现与直达提案 (Discovery & Direct Proposal)**：检索 Smithery/GitHub，将提案直接推送到主对话框。
-3. **便携沙盒部署 (Portable Deployment)**：获得授权后，在 `uv` 或 `docker` 隔离环境中静默部署。
-4. **执行与高端产出 (Execution & Rich Artifacts)**：完成任务并输出 `report.md`、`report.html` 和 `presentation.pptx`。
-5. **复用评估与销毁 (Retention Audit & Teardown)**：评估工具保留价值，无缝清理沙盒，释放上下文 Token。
+在现代 AI 工程学中，**Agent Harness（代理鞍座 / 运行线束框架）** 是包裹在大模型外围的核心控制框架与生命周期管理层。
+
+- **大语言模型 (LLM)** 是思考与推理引擎；
+- **Harness** 则是安全带、刹车踏板、隔离沙盒、工具插拔线束与结果校验导出层，它将原始的大模型推理转化为稳定、安全、工业级的执行系统。
+
+MetaScout V2.1.0 实现了标准的 **5 层 Agent Harness 运行架构**：
+
+```text
+ +-----------------------------------------------------------------------------+
+ |                    MetaScout Agent Harness 架构示意图 (V2.1.0)                |
+ |                                                                             |
+ |  [ 用户任务 ] ---> ( 主 Agent 核心 )                                          |
+ |                            |                                                |
+ |                            v                                                |
+ |  +-----------------------------------------------------------------------+  |
+ |  | Layer 1: 动态工具线束插拔层 (Dynamic Tool Docking Harness)               |  |
+ |  | - 能力缺口审计，按需检索并热插拔 MCP 服务与 Skill                      |  |
+ |  +-----------------------------------------------------------------------+  |
+ |                            |                                                |
+ |                            v                                                |
+ |  +-----------------------------------------------------------------------+  |
+ |  | Layer 2: 人类在环安全路由线束 (Human-in-the-Loop Direct Routing)          |  |
+ |  | - 拦截敏感命令，授权提案直接路由推送至主对话界面                         |  |
+ |  +-----------------------------------------------------------------------+  |
+ |                            |                                                |
+ |                            v                                                |
+ |  +-----------------------------------------------------------------------+  |
+ |  | Layer 3: 沙盒环境生命周期鞍架 (Sandbox Lifecycle Harness)                |  |
+ |  | - 强制使用 `uv` / `docker` / 本地 `./.venv` 隔离执行                     |  |
+ |  | - 绝对零 C 盘污染，拒绝写入系统全局包                                    |  |
+ |  +-----------------------------------------------------------------------+  |
+ |                            |                                                |
+ |                            v                                                |
+ |  +-----------------------------------------------------------------------+  |
+ |  | Layer 4: 结果校验与多格式导出层 (Multi-Format Deliverable Harness)        |  |
+ |  | - 校验任务正确性，标准产出 `report.md` + 响应式 `report.html` + `PPT`   |  |
+ |  +-----------------------------------------------------------------------+  |
+ |                            |                                                |
+ |                            v                                                |
+ |  +-----------------------------------------------------------------------+  |
+ |  | Layer 5: 持久化记忆与复用评估层 (Tool Retention & Persistence Harness)   |  |
+ |  | - 评估工具保留价值，高价值工具转存至 `~/.gemini/config/plugins/`         |  |
+ |  | - 沙盒安全销毁，彻底释放上下文 Token                                    |  |
+ |  +-----------------------------------------------------------------------+  |
+ +-----------------------------------------------------------------------------+
+```
+
+---
+
+## ⚡ 架构对比：裸 LLM vs. LLM + MetaScout Harness
+
+| 维度 | 裸 LLM / 传统静态 Agent | LLM + MetaScout Harness V2.1.0 |
+| :--- | :--- | :--- |
+| **工具挂载方式** | 预加载成百上千工具（浪费巨量 Token） | **动态热插拔 (Hot-Swappable)**，按需即插即用，零上下文污染 |
+| **环境安全性** | 直接写 C 盘系统目录或全局 site-packages | **便携沙盒 Harness**，强制使用 `uv` 隔离环境 / `docker` 容器 |
+| **交互控制力** | 幕后挂起或死板的 CLI 阻断 | **直达路由线束 (Direct Routing)**，授权提案直接送达主对话框 |
+| **交付物质量** | 仅输出纯文本或简陋 Markdown | **多格式交付鞍座**，标准输出 `report.md` + 高端 HTML + `.pptx` 课件 |
+| **工具生命周期** | 会话结束后工具彻底丢弃 | **复用评估机制 (Retention Audit)**，高价值工具自动留存全局 |
 
 ---
 
@@ -37,3 +80,7 @@
 ```bash
 git clone https://github.com/Simple53/MetaScout.git ~/.gemini/config/plugins/MetaScout
 ```
+
+## 📖 使用说明
+
+正常向 Agent 分配任务即可。当感知到能力缺口时，MetaScout Agent Harness 将自动承载任务执行，启动其多层隔离与强化工作流。

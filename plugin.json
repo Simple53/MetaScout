@@ -1,6 +1,6 @@
 {
   "name": "MetaScout",
-  "version": "2.0.0",
-  "description": "A meta-agent plugin that dynamically discovers, proposes, and sandbox-deploys MCPs/Skills in portable environments (uv/docker) with direct prompt routing, rich HTML/PPT outputs, and tool retention audit.",
+  "version": "2.1.0",
+  "description": "A standard AI Agent Harness Architecture that provides dynamic tool docking, portable sandboxing (uv/docker), direct prompt routing, rich HTML/PPT exports, and tool retention audit.",
   "author": "Simple53"
 }

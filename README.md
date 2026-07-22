@@ -1,39 +1,81 @@
 <p align="center">
-  <img src="assets/metascout_logo.jpg" alt="MetaScout Logo" width="220" />
+  <img src="assets/metascout_logo.jpg" alt="MetaScout Agent Harness Logo" width="220" />
 </p>
 
-# MetaScout V2.0.0
+# MetaScout Agent Harness (V2.1.0)
 
-> **The Holy Grail of Agentic Tool Use:** A dynamic "Meta-Agent" Plugin that autonomously discovers, proposes, and deploys MCP servers and Skills on demand with zero context pollution, portable environments, rich HTML/PPT outputs, and tool retention audit.
+> **Standard AI Agent Harness Architecture:** An advanced runtime encapsulation, environment isolation, tool hot-swapping, safety routing, and multi-format deliverable harness for LLM Agents.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Release: v2.0.0](https://img.shields.io/badge/Release-v2.0.0-blue.svg)](https://github.com/Simple53/MetaScout/releases/tag/v2.0.0)
+[![Release: v2.1.0](https://img.shields.io/badge/Release-v2.1.0-blue.svg)](https://github.com/Simple53/MetaScout/releases/tag/v2.1.0)
 [中文说明文档](zh/README.md)
 
 ---
 
-## 🌟 V2.0.0 Major Features
+## 🏛️ What is an Agent Harness?
 
-- **🎯 Direct Prompt Routing**: Subagents route proposal prompts directly into the main agent context without requiring manual tab/modal navigation.
-- **📦 Portable & Non-Polluting Environments**: Strict enforcement of isolated runtimes (`uv`, `docker`, or local workspace `./.venv` / `./tools`). ZERO C: drive or global site-packages pollution.
-- **📊 Rich Artifact Outputs (HTML & PPT)**: Automatically outputs high-end, responsive web reports (`report.html` with glassmorphism design) and PowerPoint presentations (`presentation.pptx` via `uv` / `python-pptx`) alongside Markdown.
-- **♻️ Tool Retention & Reuse Protocol**: Before tearing down a sandbox, MetaScout asks if the installed tool has long-term value. If approved, it registers the tool into `~/.gemini/config/plugins/` for persistent future reuse.
-- **🎨 Minimal Flat Logo & Refactored Docs**: Updated brand identity featuring a minimalist flat vector logo and comprehensive bilingual documentation.
+In modern AI engineering, an **Agent Harness** serves as the critical wrapper, control frame, and runtime telemetry layer surrounding an AI model.
+
+- **The LLM** is the intelligence engine.
+- **The Harness** is the safety belt, pedals, sandbox environment, tool-docking mechanism, and verification layer that turns raw model inference into a robust, safe, enterprise-grade execution system.
+
+MetaScout V2.1.0 implements a **Standard 5-Layer Agent Harness Architecture**:
+
+```text
+ +-----------------------------------------------------------------------------+
+ |                         MetaScout Agent Harness V2.1.0                      |
+ |                                                                             |
+ |  [ User Prompt ] ---> ( Main Agent )                                         |
+ |                            |                                                |
+ |                            v                                                |
+ |  +-----------------------------------------------------------------------+  |
+ |  | Layer 1: Dynamic Tool Docking Harness                                 |  |
+ |  | - Capability Audit & On-Demand MCP/Skill Discovery                    |  |
+ |  +-----------------------------------------------------------------------+  |
+ |                            |                                                |
+ |                            v                                                |
+ |  +-----------------------------------------------------------------------+  |
+ |  | Layer 2: Human-in-the-Loop & Direct Prompt Routing Harness            |  |
+ |  | - Intercepts Proposals & Routes Confirmations to Main Context         |  |
+ |  +-----------------------------------------------------------------------+  |
+ |                            |                                                |
+ |                            v                                                |
+ |  +-----------------------------------------------------------------------+  |
+ |  | Layer 3: Sandbox & Environment Lifecycle Harness                      |  |
+ |  | - Portable Runtimes (`uv` / `docker` / local `./.venv`)               |  |
+ |  | - Zero C: Drive or Global Site-Packages Pollution                     |  |
+ |  +-----------------------------------------------------------------------+  |
+ |                            |                                                |
+ |                            v                                                |
+ |  +-----------------------------------------------------------------------+  |
+ |  | Layer 4: Verification & Multi-Format Deliverable Harness              |  |
+ |  | - Produces `report.md`, Responsive `report.html`, and `slides.pptx`   |  |
+ |  +-----------------------------------------------------------------------+  |
+ |                            |                                                |
+ |                            v                                                |
+ |  +-----------------------------------------------------------------------+  |
+ |  | Layer 5: Tool Retention & Persistence Memory Harness                  |  |
+ |  | - Prompts for Tool Retention to `~/.gemini/config/plugins/`           |  |
+ |  | - Clean Teardown & Context Token Release                              |  |
+ |  +-----------------------------------------------------------------------+  |
+ +-----------------------------------------------------------------------------+
+```
 
 ---
 
-## 🚀 How MetaScout Works
+## ⚡ Comparison: Raw LLM vs. LLM + MetaScout Harness
 
-1. **Capability Audit**: The main agent identifies a missing tool/skill and triggers MetaScout.
-2. **Subagent Delegation**: A temporary, hot-swappable **Subagent** spins up in an isolated workspace.
-3. **Discovery & Proposal**: MetaScout searches registries (Smithery, GitHub) and routes a clear proposal directly to the main conversation window.
-4. **Portable Deployment**: Upon approval, tools are deployed strictly inside isolated portable runtimes (`uv`/`docker`).
-5. **Execution & Rich Deliverables**: Task runs and outputs `report.md`, `report.html`, and `presentation.pptx`.
-6. **Retention Audit & Cleanup**: Asks user if the tool should be saved permanently before terminating to release tokens.
+| Feature Dimension | Raw LLM / Static Agent | LLM + MetaScout Harness V2.1.0 |
+| :--- | :--- | :--- |
+| **Tool Loading** | Pre-loads hundreds of tools into context (Massive Token Waste) | **Dynamic Hot-Swapping** (Zero context bloat, loads on-demand) |
+| **Environment Safety** | Modifies global C: drive / system packages directly | **Portable Sandbox Harness** (Enforces `uv`, `docker`, or `./.venv`) |
+| **Execution Control** | Uncontrolled background execution or rigid CLI locks | **Direct Prompt Routing** (Safety confirmations routed to main chat) |
+| **Deliverable Quality** | Outputs raw plain text or basic markdown | **Multi-Format Deliverables** (`report.md`, `report.html`, `slides.pptx`) |
+| **Tool Persistence** | Tools discarded permanently after session ends | **Retention Audit** (Prompts user to persist high-value tools globally) |
 
 ---
 
-## ⚙️ Installation
+## 🚀 Installation
 
 Clone this repository into your Antigravity plugins directory:
 
@@ -43,4 +85,4 @@ git clone https://github.com/Simple53/MetaScout.git ~/.gemini/config/plugins/Met
 
 ## 📖 Usage
 
-Assign tasks to your Agent as usual. If a tool is missing, MetaScout will automatically trigger its capability expansion workflow.
+Assign tasks to your Agent as usual. When a capability gap is detected, MetaScout Agent Harness will automatically wrap the task execution into its isolated, multi-layered harness workflow.
