@@ -1,0 +1,54 @@
+{
+  "protocol_version": "v2.0.0",
+  "task_id": "vlog-flash-beat-editing-scout",
+  "domain_classification": "Vlog_Video_Production / Flash_Beat_Editing",
+  "target_goal": "探究如何剪辑Vlog快闪卡点视频，提供最快上手方案与最强教程矩阵",
+  "research_insights": {
+    "core_logic": "快闪卡点视频的核心在于音频鼓点（Beat）与画面切割/变速/转场的精准对齐，通过视觉突变与听觉冲击产生极强的节奏感。",
+    "4_step_golden_workflow": [
+      "1. 音轨导入与踩点标记：通过自动踩点功能或手动按 'M' 键在音轨鼓点波峰处标记 Keypoint",
+      "2. 画面切片与波纹对齐：使用剃刀/分割工具（PR: C/Ctrl+K, 剪映: Split）将视频素材切成0.2s~0.5s高频短片段，吸附对齐标记点",
+      "3. 曲线变速与抽帧冲击：在鼓点触发瞬时进行'闪进闪出/子弹时间'曲线变速（Speed Ramping）或删除2~3帧制造视觉跳跃跳跃感",
+      "4. 闪白转场与Whoosh音效强化：在镜头切替瞬间叠加闪白/黑场特效，并在音轨搭配 Swoosh/Impact 转场音效"
+    ],
+    "software_tier_comparison": [
+      {
+        "name": "剪映 / CapCut (手机/PC)",
+        "tier": "零基础首选 (最快 5 分钟上手)",
+        "pros": "内置 AI 自动踩点、海量卡点模板、一键曲线变速与闪白转场音效",
+        "cons": "专业级轨道控制与高阶插件扩展受限",
+        "time_to_master": "10 分钟"
+      },
+      {
+        "name": "Adobe Premiere Pro (PR)",
+        "tier": "专业级商业标配",
+        "pros": "BeatEdit 插件一键自动踩点、精确到帧的曲线变速、自动匹配序列（Automate to Sequence）批量卡点",
+        "cons": "学习曲线较陡，音效与闪白需要手动调教或预设",
+        "time_to_master": "1~2 小时"
+      },
+      {
+        "name": "Final Cut Pro (FCPX)",
+        "tier": "Mac 用户极速创作神器",
+        "pros": "磁性时间线（Magnetic Timeline）卡点极快，Blade 工具流顺畅，渲染导出极速",
+        "cons": "仅支持 macOS",
+        "time_to_master": "30 分钟"
+      }
+    ]
+  },
+  "required_tools_and_environment": [
+    { "name": "uv", "type": "sandbox_runner", "reason": "运行 Python 报告生成脚本" },
+    { "name": "generate_image", "type": "multimodal_ai", "reason": "生成快闪卡点分镜视效示意图" },
+    { "name": "python-pptx / pandas / openpyxl / jinja2", "type": "export_libs", "reason": "生成 Excel / HTML / PPT 三件套" }
+  ],
+  "output_multimodal_blueprint": {
+    "primary_format": "MetaScout v2.0 自适应多模态呈报系统",
+    "components": [
+      "🎨 AI 分镜生成卡片 ( generate_image 视觉效果图 )",
+      "⌨️ 快捷键与4步极速卡点工作流卡片",
+      "📊 详细评测与教程数据对比表 (.xlsx)",
+      "🌐 暗黑风交互式 Web 体验报告 (.html)",
+      "📑 可编辑 PPTX 演示文稿 (.pptx)",
+      "🔗 全网高分零幻觉教程链接矩阵"
+    ]
+  }
+}
