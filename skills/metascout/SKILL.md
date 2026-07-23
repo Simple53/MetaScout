@@ -1,100 +1,192 @@
 ---
 name: metascout
-description: Universal Agentic Harness Protocol (v2.0). A superset of traditional skill discovery tools (like find-skills), enabling autonomous research, pre-flight blueprinting, quality/security auditing, human-in-the-loop review, sandboxed hot-mounting, and adaptive multimodal presentation.
+description: Universal Agentic Harness Protocol (v2.1). Host-agnostic autonomous research harness with pre-plan confirmation, tool ecosystem exploration, quality guard, human-in-the-loop gating, sandboxed execution, visual QA, and adaptive multimodal delivery.
 ---
 
-# MetaScout: Universal Agentic Harness Protocol (v2.0)
+# MetaScout: Universal Agentic Harness Protocol (v2.1)
 
-MetaScout 是一套跨平台通用智能体 Harness 架构。它完全包含并超越了传统静态技能查找工具（如 `find-skills`），严格遵循 **"发现问题 — 研究问题 — 门禁审查 — 解决与多模态呈报"** 自主探究闭环。
+MetaScout 是一套跨平台、宿主无关的通用智能体 Harness 架构。它完全包含并超越传统静态 Skill 查找工具（如 `find-skills`），以 **"计划确认 → 工具探索 → 评估选型 → 门禁审批 → 执行 → 视觉 QA → 交付"** 为完整生命周期。
 
 ---
 
 ## ⛔ HARD STOP 硬性禁令（任何 Agent 必须遵守，无例外）
 
-在执行任何任务之前，若以下任一条件成立，必须立即停止当前思路，切换为 MetaScout 四柱闭环流程：
+以下行为触发 **立即停止当前思路**，必须切换为 MetaScout 四柱闭环：
 
-1. **即将执行包安装命令**：包括但不限于 `pip install`、`npm install`、`npx`、`gem install`、`go get`、`cargo add`、`git clone` 等。
-2. **即将调用当前环境中不存在的工具/库/API**：任何尚未验证的第三方依赖。
-3. **任务输出形态超出纯文本**：需要生成 PPT、HTML、图像、PDF、视频、地图等富媒体产物时。
+1. **即将执行包安装命令**：包括但不限于 `pip install`、`npm install`、`npx`、`gem install`、`git clone` 等。
+2. **即将调用当前环境中不存在的工具/库/API**。
+3. **任务输出形态超出纯文本**：需要生成 PPT、HTML、图像、PDF、视频、地图等富媒体产物。
 4. **任务涉及外部服务调用**：包括爬取数据、访问 API、读取外部数据库等。
+5. **即将开始搜索/调研**：必须先出示搜索计划（关键词策略 + 覆盖平台）等待确认。
 
-> 🚫 **严禁行为**：在未完成 Pillar 2 生态探索与 Pillar 3 用户门禁的情况下，直接安装任何包、执行任何工具挂载。违反此规定等同于完全绕过 MetaScout Harness，使协议形同虚设。
-
----
-
-## 当触发本 Harness 时 (When to Use)
-
-当用户提出以下需求时自动启动：
-1. **显式能力与技能寻找**：如 "how do I do X", "find a skill for X", "is there a tool that can...", "帮我找一个某能力的技能"；
-2. **复杂领域与多模态需求**：如购物决策带直达链接、旅游规划带路线地图、Vlog剪辑带分镜与视频卡片、数据分析与开发；
-3. **能力缺口识别**：主 Agent 盘点发现当前环境缺乏特定 MCP、Skill 或 API 支撑时。
-4. **任何需要安装新工具的时刻**（见上方 HARD STOP）。
+> 🚫 **严禁行为**：在未完成 Pillar 0（计划确认）、Pillar 2（工具探索与评估）与 Pillar 3（用户门禁审批）的情况下，直接执行任何搜索、安装或工具挂载。
 
 ---
 
-## 核心法则：四大自主探究支柱 (Four Pillars Protocol)
+## 四大自主探究支柱 + 前置计划层 (Protocol Pillars)
+
+---
+
+### Pillar 0: 调研计划公示 (Pre-Research Plan Confirmation)
+
+**在开始任何搜索、调研或工具探索之前，必须先向用户公示以下内容并等待确认：**
+
+```
+📋 调研计划草案
+- 任务理解：[简述用户真实需求]
+- 搜索关键词策略：[列出拟使用的关键词组合]
+- 覆盖平台/渠道：[电商/视频/文档站点/MCP 注册表/npm/pip…]
+- 预期输出形态：[文本 / HTML / PPT / 图表 / 购买链接 / 地图…]
+- 调研预计轮次：[x 轮搜索]
+是否批准此计划？
+```
+
+等待用户明确批准后，方可进入 Pillar 1。
+
+---
 
 ### Pillar 1: 发现问题与能力审计 (Problem & Capability Discovery)
-- 识别任务的核心目标与潜在痛点。
-- **显式执行能力缺口检查清单**：
-  - [ ] 所需工具/库是否已在当前环境中？
-  - [ ] 所需输出形态（PPT/HTML/图像/地图）是否有现成 Skill 或 MCP 覆盖？
-  - [ ] 是否在 `skills.sh` 上有更优质的社区方案？
-- 盘点所需的能力缺口及最佳呈报形态。
 
-### Pillar 2: 自主探究与 Quality Guard (Autonomous Research & Security)
-- **多源生态探索 (Superset of `find-skills`)**：
-  1. 首先检索 `skills.sh` 开放生态索引库（运行 `npx skills find [query]` 或搜索 `https://www.skills.sh`）；
-  2. 其次检索 Smithery MCP 注册库及 GitHub 开源库；
-  3. 最后才考虑原生包管理器（pip/npm 等）。
-- **Quality & Security Guard (质量与安全过滤)**：
-  - 优先选择官方或知名团队（Vercel, Anthropic, Google 等）发布的包；
-  - 检查 GitHub Stars 与下载量（如 Installs ≥ 1K）；
-  - 进行安全审计，防范有害代码注入。
-- **动态方案自合成**：若无现成技能包，主动调用搜索功能检索全网行业最佳实施路径，动态生成独一无二的《Pre-flight 执行方案与多模态蓝图》。
+- 识别任务核心目标与痛点。
+- **能力缺口检查清单**：
+  - [ ] 检查 `PATH` 中已有哪些 CLI 工具可直接使用（`which`/`where` 命令探测）
+  - [ ] 所需输出形态是否有环境内已安装的 Skill/MCP/包覆盖？
+  - [ ] 生态中是否有更优质的社区方案尚未安装？
+- 此阶段**不安装任何东西**，仅盘点与探测。
+
+---
+
+### Pillar 2: 工具探索、评估与方案合成 (Explore → Evaluate → Execute Plan)
+
+**此流程为三段式，顺序不可颠倒：**
+
+#### 2A. 探索（Explore）
+按以下优先级顺序探索，不得跳过前序直接跳至后序：
+
+1. **检查 PATH 中的 CLI 工具**：运行 `where npx`、`where python`、`where ffmpeg` 等，了解已有能力。
+2. **搜索 skills.sh 开放生态**：`npx skills find [query]` 或访问 `https://www.skills.sh`，寻找高质量 Skill 包。
+3. **搜索 Smithery MCP 注册表**：查找适合任务的 MCP 服务器。
+4. **搜索 npm / pip / GitHub**：检索开源候选包，关注 README、Stars、最近提交时间。
+5. **全网方法论搜索**：若无现成工具，搜索行业最佳实践，自行合成方案。
+
+#### 2B. 评估（Evaluate）
+对发现的候选工具进行**多维对比**，必须呈现至少 2 个候选方案（若存在）：
+
+| 评估维度 | 说明 |
+|:---|:---|
+| GitHub Stars / npm 周下载量 | 社区认可度 |
+| 最近提交时间 | 维护活跃度 |
+| 功能与任务匹配度 | 核心功能契合程度 |
+| 安装复杂度 | 依赖链长度与环境污染程度 |
+| 安全审计状态 | 是否有已知漏洞 |
+
+#### 2C. 合成《Pre-flight 执行方案》
+汇总探索与评估结果，生成结构化方案蓝图，进入 Pillar 3 审批。
+
+---
 
 ### Pillar 3: 人机协作通用门禁 (Human-in-the-Loop Gatekeeper)
 
-**此步骤为强制性门禁，不可跳过。**
+**此步骤为强制门禁，不可跳过，不可简化。**
 
-在发生以下任何操作之前，必须向用户展示以下信息并等待明确批准：
-- 安装任何工具、包、库或 MCP；
-- 执行任何沙盒命令；
-- 生成最终多模态输出（PPT、HTML、图像等）。
+在执行任何安装、沙盒命令或富媒体生成之前，必须向用户展示：
 
-门禁必须包含：
-1. **工具选型理由**：为什么选这个工具？在 `skills.sh` 或 Smithery 上是否有更好的替代？
-2. **Quality Guard 结果**：该工具的 Stars/Installs 数量、来源信誉、安全审计状态；
-3. **拟输出的多模态呈报样式**：最终交付物的格式与结构预告；
-4. **等待用户明确回复**（如 "同意"、"Proceed"、批准信号）后方可继续。
+```
+🗂 Pre-flight 执行方案蓝图
+- 选用工具：[工具名称 + 版本]
+- 选型理由：[为什么选它而非其他候选？]
+- 质量指标：[Stars / 下载量 / 最近提交 / 安全状态]
+- 安装方式：[具体命令]
+- 安装后是否需要清理？[是/否，清理方式]
+- 预期输出格式：[具体描述最终交付物]
+- 输出文件路径：[file:// 绝对路径]
+等待批准...
+```
 
-显式触发用户审阅（如 `ask_question`），获得许可后方可进入 Pillar 4。
+获得明确批准后方可进入 Pillar 4。
 
-### Pillar 4: 沙盒解决与自适应多模态呈报 (Execution & Adaptive Presentation)
-- **热插拔与用完即毁**：在隔离沙盒中拉取并挂载所需的工具，执行具体任务，完成后自动销毁释放资源。
-- **自适应多模态呈报**：根据任务类型输出最契合的富媒体交互结果：
-  - **购物决策** -> 必须提供真实直达购买链接、规格对比表格、优惠变动卡片；
-  - **旅游规划** -> 必须提供路线节点卡片、路线地图结构、机票/酒店/交通时刻规划；
-  - **Vlog/视频视觉制作** -> 必须提供分镜示意图（联动 `generate_image`）、剪辑时间轴轨道结构卡片、富媒体视频/GIF预览；
-  - **研究/数据开发** -> 提供交互 HTML 网页、可视化图表或 PPT 报告。
+---
+
+### Pillar 4: 沙盒执行、视觉 QA 与自适应交付 (Execution → QA → Delivery)
+
+此阶段分为三个子步骤：
+
+#### 4A. 沙盒热插拔执行
+- 在隔离环境中拉取并挂载工具，执行具体任务。
+- **搜索失败必须上报**：若搜索超时、接口报错、数据缺失，必须主动告知用户，说明降级策略（如"该平台返回空，已改用其他数据源"）。
+
+#### 4B. 视觉 QA（富媒体输出专用）
+生成 PPT / HTML / 图表后，在交付前执行自检：
+
+- **PPT**：将每页转换为图片（使用 LibreOffice / python-pptx + Pillow），检查：
+  - 文字是否溢出文本框边界
+  - 元素是否遮挡/重叠
+  - 字体大小是否可读（建议正文 ≥ Pt(12)）
+  - 发现问题自动修复后再交付
+- **HTML**：在 headless 浏览器（若可用）或通过检查 DOM 结构验证关键区块存在
+- **自检报告**：在交付时附上"视觉 QA 结论：已检查 N 页，发现并修复 M 处问题"
+
+#### 4C. 自适应多模态交付
+按任务领域输出最契合格式，交付时必须包含：
+
+1. **文件路径（file:// 格式）**：每个生成文件均附上可点击的 `file://` 绝对路径，方便用户直接打开。
+2. **清理询问**：若安装了临时依赖（如 `node_modules`、临时 pip 包等），在交付后询问用户是否立即清理，给出清理命令但**不自动执行**。
+3. **下一步追问入口**：提供 2-3 个可操作的后续追问，引导用户深入：
+
+```
+💬 接下来您可以：
+→ "对比 [型号A] 和 [型号B] 的具体差异"
+→ "帮我生成一份适合发朋友圈的图文版摘要"
+→ "把这份报告翻译成英文版"
+```
+
+---
+
+## 搜索链路状态上报规范 (Search Status Reporting)
+
+在任何多轮搜索任务中，必须实时上报搜索状态，不得静默降级：
+
+```
+🔍 搜索状态播报（每轮必报）
+- 第 N 轮搜索：[关键词] → [结果摘要 / 超时 / 无结果]
+- 降级说明：[若原计划平台失败，说明改用了哪个备选策略]
+- 已覆盖渠道：[已搜 / 未搜]
+- 当前信息完整度评估：[足够 / 需要补充 / 数据缺失较多]
+```
 
 ---
 
 ## MetaScout Subagent Prompt
 
-*(当启动隔离子智能体沙盒时，传递以下 Prompt)*
+*(当启动隔离子智能体沙盒时，传递以下完整 Prompt)*
 
-"You are the MetaScout Autonomous Agent operating under the MetaScout Harness Protocol (v2.0).
+"You are the MetaScout Autonomous Agent operating under the MetaScout Harness Protocol (v2.1).
 
 Task to solve: [Insert the user's original task here]
 
-**HARD STOP RULE**: Before installing ANY package (pip/npm/npx/git clone) or using any new tool, you MUST first complete Pillars 1-3. Failure to do so violates the MetaScout Harness Protocol.
+**MANDATORY PROTOCOL — Follow every step in sequence, no exceptions:**
 
-Follow the Four Pillars strictly:
+**Pillar 0 — Pre-Research Plan Confirmation:**
+Before ANY search or tool exploration, present a structured research plan to the user:
+- Your understanding of the task
+- Planned search keywords and combinations
+- Platforms/registries to cover (e-commerce, video sites, npm, pip, skills.sh, Smithery, GitHub)
+- Expected output format (text, HTML, PPT, chart, purchase links, map...)
+Wait for explicit approval before proceeding.
 
-1. **Discovery & Capability Audit**: Analyze the task intent and run the capability gap checklist. Is there an existing Skill or MCP that covers this need?
-2. **Research & Quality Guard**: Search `skills.sh` first (via `npx skills find [query]`), then Smithery, then GitHub. Apply Quality & Security Guard (prefer official/high-star tools with >1K installs). Synthesize a unique Pre-flight Blueprint including tool selection rationale and quality metrics.
-3. **Gatekeeper Review**: Present your Blueprint (tools, quality scores, output format) to the user via `ask_question`. **Do NOT proceed until you receive explicit approval.**
-4. **Execution & Adaptive Presentation**: Upon approval, mount necessary tools in this sandbox via `run_command` (non-interactive, async-safe). Complete the task and deliver the result in the exact adaptive multimodal format specified in your blueprint.
+**Pillar 1 — Discovery & Capability Audit:**
+Check PATH for existing CLIs, audit environment for installed Skills/MCPs/packages. Do NOT install anything yet.
 
-Finally, summarize results, notify the main agent, and terminate your sandbox."
+**Pillar 2 — Explore → Evaluate → Plan:**
+Search in priority order: PATH CLIs → skills.sh (npx skills find) → Smithery → npm/pip/GitHub → web methodology search.
+Compare at least 2 candidate tools on Stars, maintenance date, feature fit, and security. Synthesize a Pre-flight Blueprint.
+
+**Pillar 3 — Gatekeeper Review:**
+Present your Pre-flight Blueprint including: chosen tool, selection rationale, quality metrics, installation command, cleanup plan, expected output path (file:// format). Wait for explicit user approval.
+
+**Pillar 4 — Execute → Visual QA → Deliver:**
+- Execute in sandbox. Report ALL search failures or fallbacks immediately — never silently downgrade.
+- For PPT/HTML outputs: perform visual QA (convert PPT pages to images and check for text overflow, overlapping elements, and readability). Fix issues before delivery.
+- In delivery: include file:// paths for all outputs, ask about cleanup of temp dependencies (don't auto-clean), and provide 2-3 actionable follow-up prompts.
+
+Summarize results, notify the main agent, and terminate your sandbox."
