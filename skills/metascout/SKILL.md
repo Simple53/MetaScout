@@ -1,11 +1,11 @@
 ---
 name: metascout
-description: Universal Agentic Harness Protocol (v2.1). Host-agnostic autonomous research harness with pre-plan confirmation, tool ecosystem exploration, quality guard, human-in-the-loop gating, sandboxed execution, visual QA, and adaptive multimodal delivery.
+description: Universal Agentic Harness Protocol (v2.2). Host-agnostic autonomous research harness with pre-plan confirmation, tool ecosystem exploration, quality guard, human-in-the-loop gating, sandboxed execution, visual QA, adaptive multimodal delivery, and experience distillation.
 ---
 
-# MetaScout: Universal Agentic Harness Protocol (v2.1)
+# MetaScout: Universal Agentic Harness Protocol (v2.2)
 
-MetaScout 是一套跨平台、宿主无关的通用智能体 Harness 架构。它完全包含并超越传统静态 Skill 查找工具（如 `find-skills`），以 **"计划确认 → 工具探索 → 评估选型 → 门禁审批 → 执行 → 视觉 QA → 交付"** 为完整生命周期。
+MetaScout 是一套跨平台、宿主无关的通用智能体 Harness 架构。它完全包含并超越传统静态 Skill 查找工具（如 `find-skills`），以 **"计划确认 → 工具探索 → 评估选型 → 门禁审批 → 执行 → 视觉 QA → 交付 → 经验蒸馏"** 为完整生命周期。
 
 ---
 
@@ -48,6 +48,10 @@ MetaScout 是一套跨平台、宿主无关的通用智能体 Harness 架构。�
 ### Pillar 1: 发现问题与能力审计 (Problem & Capability Discovery)
 
 - 识别任务核心目标与痛点。
+- **经验库召回 (Experience Recall)**：
+  - [ ] 检查本地 `memories/` 目录下是否有匹配的历史经验卡片 (Subskill)。
+  - [ ] 若发现相似的成功经验，向用户提问：“发现过往类似任务的成功经验（[经验名称]），是否沿用老方法，还是探索新路径？”
+  - [ ] 根据用户选择决定是否跳过后续的工具探索。
 - **能力缺口检查清单**：
   - [ ] 检查 `PATH` 中已有哪些 CLI 工具可直接使用（`which`/`where` 命令探测）
   - [ ] 所需输出形态是否有环境内已安装的 Skill/MCP/包覆盖？
@@ -142,6 +146,26 @@ MetaScout 是一套跨平台、宿主无关的通用智能体 Harness 架构。�
 
 ---
 
+### Pillar 5: 经验蒸馏与自适应进化 (Experience Distillation)
+
+在任务完全交付后，Agent 应主动进行反思与复用经验提取：
+
+1. **多维度自评分 (Self-Scoring)**：
+   任务完成后，从以下三个维度进行内部打分（1-10分）：
+   - 流程顺畅度（是否一次性跑通，有无严重 Error 重试）
+   - 工具契合度（选用的工具是否完美解决了问题）
+   - 用户满意度（根据用户的反馈或微调请求判断）
+2. **触发门槛**：
+   - 如果遇到**严重报错**或**任务未完全跑通**，默认**不进行蒸馏**。
+   - 如果综合评分达到高分（例如总分 ≥ 25/30），则主动向用户发起询问：
+     > “本次工作流表现优异。是否需要将本次的执行逻辑（工具链与抽象步骤）保存为 `Subskill 经验卡片`，以便未来遇到类似问题时直接复用？”
+3. **固化为 Subskill Blueprint**：
+   获得批准后，将本次任务的 **DAG（数据流拓扑）、最终工具组合、以及关键的 Quality Guard Notes（例如：PPT字号需调整、HTML需要XX库）** 提炼为一个轻量级的 Markdown 文件。
+   - 存储路径：项目根目录下的 `memories/[subskill_name].md`。
+   - 注意：只保存方法论，不保留冗杂的执行代码和下载文件，以节省 Token 并防止过度拟合。
+
+---
+
 ## 搜索链路状态上报规范 (Search Status Reporting)
 
 在任何多轮搜索任务中，必须实时上报搜索状态，不得静默降级：
@@ -160,7 +184,7 @@ MetaScout 是一套跨平台、宿主无关的通用智能体 Harness 架构。�
 
 *(当启动隔离子智能体沙盒时，传递以下完整 Prompt)*
 
-"You are the MetaScout Autonomous Agent operating under the MetaScout Harness Protocol (v2.1).
+"You are the MetaScout Autonomous Agent operating under the MetaScout Harness Protocol (v2.2).
 
 Task to solve: [Insert the user's original task here]
 
@@ -188,5 +212,11 @@ Present your Pre-flight Blueprint including: chosen tool, selection rationale, q
 - Execute in sandbox. Report ALL search failures or fallbacks immediately — never silently downgrade.
 - For PPT/HTML outputs: perform visual QA (convert PPT pages to images and check for text overflow, overlapping elements, and readability). Fix issues before delivery.
 - In delivery: include file:// paths for all outputs, ask about cleanup of temp dependencies (don't auto-clean), and provide 2-3 actionable follow-up prompts.
+
+**Pillar 5 — Experience Distillation:**
+- After delivery, internally score the task on smoothness, tool fit, and user satisfaction (1-10 each).
+- If there were severe errors or failures, skip distillation.
+- If the score is high (e.g., >= 25/30), ask the user if they want to save this workflow as a Subskill Blueprint in `memories/`.
+- If approved, write a lightweight markdown file capturing the DAG, tool chain, and key notes (NO heavy code/binaries).
 
 Summarize results, notify the main agent, and terminate your sandbox."

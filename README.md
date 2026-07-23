@@ -3,22 +3,22 @@
 </p>
 
 <p align="center">
-  <strong>Universal Agentic Harness Protocol & Multimodal Orchestration Standard (v2.0)</strong>
+  <strong>Universal Agentic Harness Protocol & Multimodal Orchestration Standard (v2.2)</strong>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
   <a href="zh/README.md"><img src="https://img.shields.io/badge/文档-中文版-blue.svg" alt="Chinese Documentation"></a>
-  <a href="HARNESS_SPEC.md"><img src="https://img.shields.io/badge/Protocol-v2.0_Superset-brightgreen.svg" alt="Protocol Version"></a>
+  <a href="HARNESS_SPEC.md"><img src="https://img.shields.io/badge/Protocol-v2.2_Superset-brightgreen.svg" alt="Protocol Version"></a>
 </p>
 
 ---
 
 ## 🌟 What is MetaScout?
 
-**MetaScout** is a **Host-Agnostic Universal Agentic Harness Protocol (v2.0)**. It serves as a **Superset of traditional Agent Package Managers** (such as Vercel Labs' `find-skills`).
+**MetaScout** is a **Host-Agnostic Universal Agentic Harness Protocol (v2.2)**. It serves as a **Superset of traditional Agent Package Managers** (such as Vercel Labs' `find-skills`).
 
-While traditional tools only search and install static skill packages, MetaScout provides a complete autonomous problem-solving loop: **Problem Discovery ➔ Search-Driven Autonomous Research & Quality Guard ➔ Human-in-the-Loop Pre-flight Review ➔ Hot-Swappable Execution & Adaptive Multimodal Presentation**.
+While traditional tools only search and install static skill packages, MetaScout provides a complete autonomous problem-solving loop: **Pre-Plan Confirmation ➔ Search-Driven Autonomous Research & Quality Guard ➔ Human-in-the-Loop Pre-flight Review ➔ Hot-Swappable Execution & Adaptive Multimodal Presentation ➔ Experience Distillation**.
 
 ---
 
@@ -35,19 +35,29 @@ While traditional tools only search and install static skill packages, MetaScout
 
 ---
 
-## 🏛️ The Four Pillars Architecture
+## 🏛️ Architecture Philosophy (Three-Tier Protocol)
+
+MetaScout addresses the critical dilemma in modern LLM Agent design: **Context Bloat vs. Handoff Loss**. When an agent tries to manage too many tools, its reasoning degrades. If we use permanent subagents, implicit context is lost during handoffs.
+
+MetaScout solves this by adopting a **Three-Tier Constitutional Architecture**:
+1. **Strategic Layer (Main Agent as Route Generator)**: The main agent NEVER executes tool installation or dirty work. It stays pristine, acts as a "Meta Brain", parses the goal, and synthesizes a **Pre-flight Blueprint (DAG)**.
+2. **Tactical Layer (JIT Registry & Gatekeeper)**: Instead of loading tools into prompt, tools are searched Just-In-Time from registries (`skills.sh`/Smithery). The user acts as the Gatekeeper to approve the Blueprint.
+3. **Execution Layer (Disposable Sandbox Subagents)**: Executing the blueprint is offloaded to a temporary subagent that runs the tools and performs **Visual QA/Self-Verification**. Once done, it passes back clean, final artifacts and self-destructs, eliminating handoff loss while protecting the main context window.
+
+---
+
+## 🏛️ The Five Pillars Lifecycle
 
 ```
                                ┌───────────────────────────┐
-                               │ 1. Problem & Capability   │
-                               │    Discovery              │
+                               │ 0. Pre-Research Plan &    │
+                               │ 1. Capability Discovery   │
                                └─────────────┬─────────────┘
                                              │
                                              ▼
                                ┌───────────────────────────┐
-                               │ 2. Search-Driven          │
-                               │    Autonomous Research &  │
-                               │    Quality/Security Guard │
+                               │ 2. Explore → Evaluate →   │
+                               │    Execute Blueprint      │
                                └─────────────┬─────────────┘
                                              │
                                              ▼
@@ -58,15 +68,22 @@ While traditional tools only search and install static skill packages, MetaScout
                                              │
                                              ▼
                                ┌───────────────────────────┐
-                               │ 4. Hot-Swappable Execution│
-                               │    & Adaptive Multimodal  │
+                               │ 4. Hot-Swappable Sandbox  │
+                               │    Execution & Visual QA  │
+                               └─────────────┬─────────────┘
+                                             │
+                                             ▼
+                               ┌───────────────────────────┐
+                               │ 5. Experience Distillation│
+                               │    & Subskill Saving      │
                                └───────────────────────────┘
 ```
 
-1. **Problem & Capability Discovery Protocol**: Captures explicit triggers ("how do I do X", "find a skill") and implicit capability/multimodal gaps.
-2. **Autonomous Research & Quality Guard**: Searches `skills.sh`, Smithery, GitHub, and the web. Applies Quality & Security Guard (prefers official/high-star tools), synthesizing a unique Pre-flight Blueprint.
-3. **Human-in-the-Loop Universal Gatekeeper**: Presents the synthesized Blueprint to the user for explicit review and authorization.
-4. **Hot-Swappable Execution & Adaptive Multimodal Presentation**: Mounts necessary tools in an isolated sandbox and renders rich, adaptive outputs (real shopping links, route map nodes, AI storyboard images, interactive HTML/PPT).
+1. **Pre-Plan & Discovery**: Shows research strategy before searching. Checks memory for past subskills and audits capability gaps.
+2. **Explore & Evaluate**: Prioritized JIT search (PATH -> skills.sh -> Smithery -> GitHub). Synthesizes a Blueprint comparing tool candidates.
+3. **Gatekeeper Review**: Presents the Blueprint to the user for explicit authorization.
+4. **Execution & QA**: Hot-mounts tools in a sandbox. Enforces Visual QA (e.g. converting PPT to images to check for text overflow) before adaptive multimodal delivery (file:// paths).
+5. **Experience Distillation**: After successful execution, the agent self-scores. High-scoring DAGs and methodology notes are saved as lightweight "Subskill Blueprints" in `memories/` for future reuse, preventing token waste on repeated tool-chaining.
 
 ---
 
