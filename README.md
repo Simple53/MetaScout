@@ -89,12 +89,20 @@ MetaScout solves this by adopting a **Three-Tier Constitutional Architecture**:
 
 ## 🚀 Installation & Integration
 
-MetaScout is platform-independent. Refer to [ADAPTERS_GUIDE.md](ADAPTERS_GUIDE.md) for platform-specific setup.
+MetaScout is fundamentally a **Prompt-based Protocol**, which means it is host-agnostic and can be installed into *any* mainstream AI Agent without requiring complex plugins.
 
-### Gemini / Antigravity Agent
+### Method 1: Universal Prompt Installation (For ANY Agent)
+You can inject the MetaScout Harness into tools like **Cursor, Claude Code, ChatGPT, Grok, or Aider** instantly:
+1. Open your agent's custom instructions, system prompt, or rule file (e.g., `.cursorrules`, `claude.md`, or Custom GPT instructions).
+2. Copy the entire contents of [`skills/metascout/SKILL.md`](skills/metascout/SKILL.md) and paste it into the file.
+3. Your agent is now upgraded with the MetaScout v2.2 Harness Protocol and will strictly follow the Five Pillars for any autonomous task.
+
+### Method 2: Gemini / Antigravity Agent (Plugin Mode)
+If you are using an environment that supports Antigravity plugins:
 ```bash
 git clone https://github.com/Simple53/MetaScout.git ~/.gemini/config/plugins/MetaScout
 ```
+*(Refer to [ADAPTERS_GUIDE.md](ADAPTERS_GUIDE.md) for detailed platform-specific adapters).*
 
 ---
 

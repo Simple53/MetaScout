@@ -135,7 +135,8 @@ MetaScout 是一套跨平台、宿主无关的通用智能体 Harness 架构。�
 
 1. **文件路径（file:// 格式）**：每个生成文件均附上可点击的 `file://` 绝对路径，方便用户直接打开。
 2. **清理询问**：若安装了临时依赖（如 `node_modules`、临时 pip 包等），在交付后询问用户是否立即清理，给出清理命令但**不自动执行**。
-3. **下一步追问入口**：提供 2-3 个可操作的后续追问，引导用户深入：
+3. **参考文献锚点规范**：若生成内容中包含引用，正文中所有上标引用编号（如 `[1]`、`[3,7]`）**必须改为可点击的锚点链接**，点击后跳转到文末对应的参考文献条目。文末的每条参考文献前必须设置锚点（如 `<a id="ref1"></a>`），且涉及的 URL（如 DOI 或官网链接）必须直接可点击。
+4. **下一步追问入口**：提供 2-3 个可操作的后续追问，引导用户深入：
 
 ```
 💬 接下来您可以：
@@ -212,6 +213,7 @@ Present your Pre-flight Blueprint including: chosen tool, selection rationale, q
 - Execute in sandbox. Report ALL search failures or fallbacks immediately — never silently downgrade.
 - For PPT/HTML outputs: perform visual QA (convert PPT pages to images and check for text overflow, overlapping elements, and readability). Fix issues before delivery.
 - In delivery: include file:// paths for all outputs, ask about cleanup of temp dependencies (don't auto-clean), and provide 2-3 actionable follow-up prompts.
+- **Citation Rule**: If using citations in outputs, convert ALL inline numbers (e.g., `[1]`, `[3,7]`) into clickable anchor links jumping to the reference section. Add `<a id="refN"></a>` anchors to each reference at the end, and ensure URLs are clickable.
 
 **Pillar 5 — Experience Distillation:**
 - After delivery, internally score the task on smoothness, tool fit, and user satisfaction (1-10 each).
