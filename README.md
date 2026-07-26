@@ -3,7 +3,11 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
+  <strong>Universal Agentic Harness Protocol & Multimodal Orchestration Standard (v2.2)</strong>
+</p>
+
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache 2.0"></a>
   <a href="zh/README.md"><img src="https://img.shields.io/badge/文档-中文版-blue.svg" alt="Chinese Documentation"></a>
   <a href="HARNESS_SPEC.md"><img src="https://img.shields.io/badge/Protocol-v2.2_Superset-brightgreen.svg" alt="Protocol Version"></a>
 </p>
@@ -85,20 +89,19 @@ MetaScout solves this by adopting a **Three-Tier Constitutional Architecture**:
 
 ## 🚀 Installation & Integration
 
-MetaScout is fundamentally a **Prompt-based Protocol**, which means it is host-agnostic and can be installed into *any* mainstream AI Agent without requiring complex plugins.
+MetaScout is host-agnostic and can be instantly loaded into any LLM Agent or framework using one-sentence prompt injection or standard CLI tooling:
 
-### Method 1: Universal Prompt Installation (For ANY Agent)
-You can inject the MetaScout Harness into tools like **Cursor, Claude Code, ChatGPT, Grok, or Aider** instantly:
-1. Open your agent's custom instructions, system prompt, or rule file (e.g., `.cursorrules`, `claude.md`, or Custom GPT instructions).
-2. Copy the entire contents of [`skills/metascout/SKILL.md`](skills/metascout/SKILL.md) and paste it into the file.
-3. Your agent is now upgraded with the MetaScout v2.2 Harness Protocol and will strictly follow the Five Pillars for any autonomous task.
+### Option 1: One-Sentence Prompt Installation (Zero-Config)
+Paste this single line into your Agent's prompt, system instructions, or `.cursorrules` / `claude.md`:
 
-### Method 2: Gemini / Antigravity Agent (Plugin Mode)
-If you are using an environment that supports Antigravity plugins:
+> **"Please load and strictly adhere to the MetaScout Harness Protocol: `https://raw.githubusercontent.com/Simple53/MetaScout/main/skills/metascout/SKILL.md`"**
+
+### Option 2: `npx` Skill Ecosystem Installation
+Mount MetaScout directly using `skills.sh` or standard npm package tooling:
+
 ```bash
-git clone https://github.com/Simple53/MetaScout.git ~/.gemini/config/plugins/MetaScout
+npx skills add https://github.com/Simple53/MetaScout
 ```
-*(Refer to [ADAPTERS_GUIDE.md](ADAPTERS_GUIDE.md) for detailed platform-specific adapters).*
 
 ---
 
@@ -112,4 +115,4 @@ git clone https://github.com/Simple53/MetaScout.git ~/.gemini/config/plugins/Met
 
 ## 📄 License
 
-Distributed under the MIT License. See `LICENSE` for details.
+Distributed under the Apache License 2.0. See `LICENSE` for details.

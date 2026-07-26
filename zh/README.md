@@ -8,7 +8,8 @@
 
 <p align="center">
   <a href="../README.md"><img src="https://img.shields.io/badge/Language-English-blue.svg" alt="English Documentation"></a>
-  <a href="../HARNESS_SPEC.md"><img src="https://img.shields.io/badge/协议规范-v2.0_Superset-brightgreen.svg" alt="Protocol Version"></a>
+  <a href="../LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache 2.0"></a>
+  <a href="../HARNESS_SPEC.md"><img src="https://img.shields.io/badge/协议规范-v2.2_Superset-brightgreen.svg" alt="Protocol Version"></a>
 </p>
 
 ---
@@ -56,20 +57,19 @@
 
 ## 🚀 跨平台安装与接入
 
-MetaScout 本质上是一套**基于 Prompt（提示词）的架构协议**，这意味着它完全宿主无关，可以通过简单的文本注入“安装”到任何主流的大模型 Agent 中。
+MetaScout 宿主无关，支持通过一句话 Prompt 注入或标准 `npx` 命令行瞬间挂载至任何 AI Agent 或开发环境：
 
-### 方法一：通用 Prompt 注入安装（适用于所有主流 Agent）
-你可以将 MetaScout Harness 瞬间注入到 **Cursor, Claude Code, ChatGPT, Grok 或 Aider** 中：
-1. 打开你所用 Agent 的自定义指令、System Prompt 或全局规则文件（例如：`.cursorrules`, `claude.md`, 或 Custom GPT 的指令配置）。
-2. 将 [`skills/metascout/SKILL.md`](../skills/metascout/SKILL.md) 文件的全部内容复制并粘贴进去。
-3. 你的 Agent 现已成功升级为 MetaScout v2.2 架构，在执行任何复杂任务时将严格遵循“五大自主探究支柱”。
+### 方式一：一句话 Prompt 零配置安装
+在任意 Agent（如 Cursor, Claude Code, ChatGPT, Grok, Aider 等）的对话框或配置文件中粘贴以下单行指令：
 
-### 方法二：Gemini / Antigravity Agent (插件模式)
-如果你使用的是原生支持 Antigravity 插件架构的环境：
+> **“请读取并严格遵循 MetaScout Harness 协议规范：`https://raw.githubusercontent.com/Simple53/MetaScout/main/skills/metascout/SKILL.md`”**
+
+### 方式二：`npx` 技能生态命令行安装
+通过 `skills.sh` 或标准 npm 插件生态直接挂载 MetaScout：
+
 ```bash
-git clone https://github.com/Simple53/MetaScout.git ~/.gemini/config/plugins/MetaScout
+npx skills add https://github.com/Simple53/MetaScout
 ```
-*(其他平台的具体适配器说明详见 [ADAPTERS_GUIDE.md](../ADAPTERS_GUIDE.md))*
 
 ## 📖 核心文档规范
 
@@ -81,4 +81,4 @@ git clone https://github.com/Simple53/MetaScout.git ~/.gemini/config/plugins/Met
 
 ## 📄 开源许可
 
-本项目遵循 MIT 开源许可协议。详见 `LICENSE`。
+本项目遵循 Apache License 2.0 开源许可协议。详见 `LICENSE`。
