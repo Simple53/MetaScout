@@ -1,62 +1,36 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 240" width="100%" height="100%">
-  <defs>
-    <!-- Modern Gradient Filters & Colors -->
-    <linearGradient id="scoutGradient1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00F2FE" />
-      <stop offset="100%" stop-color="#4FACFE" />
-    </linearGradient>
-    <linearGradient id="scoutGradient2" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#7F00FF" />
-      <stop offset="100%" stop-color="#E100FF" />
-    </linearGradient>
-    <linearGradient id="accentGlow" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00F2FE" />
-      <stop offset="50%" stop-color="#7F00FF" />
-      <stop offset="100%" stop-color="#38EF7D" />
-    </linearGradient>
-
-    <!-- Subtle Drop Glow -->
-    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="6" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
-    </filter>
-  </defs>
-
   <!-- ICON GROUP -->
   <g transform="translate(20, 20)">
     <!-- Outer Hexagonal Scout Sensor Ring -->
     <polygon points="100,20 169,60 169,140 100,180 31,140 31,60" 
              fill="none" 
-             stroke="url(#scoutGradient1)" 
+             stroke="#3b82f6" 
              stroke-width="3" 
              stroke-linecap="round" 
-             stroke-linejoin="round" 
-             opacity="0.4" />
+             stroke-linejoin="round" />
              
-    <!-- Rotating Orbital Loops (Representing Autonomous Exploration & Adapters) -->
+    <!-- Rotating Orbital Loops (Flat Design) -->
     <ellipse cx="100" cy="100" rx="75" ry="32" 
              fill="none" 
-             stroke="url(#scoutGradient1)" 
+             stroke="#3b82f6" 
              stroke-width="4.5" 
-             transform="rotate(-30 100 100)" 
-             filter="url(#glow)" />
+             transform="rotate(-30 100 100)" />
              
     <ellipse cx="100" cy="100" rx="75" ry="32" 
              fill="none" 
-             stroke="url(#scoutGradient2)" 
+             stroke="#8b5cf6" 
              stroke-width="4.5" 
-             transform="rotate(30 100 100)" 
-             filter="url(#glow)" />
+             transform="rotate(30 100 100)" />
 
-    <!-- Orbital Nodes (Four Pillars: Discovery, Research, Gatekeeping, Execution) -->
-    <circle cx="36" cy="63" r="6" fill="#00F2FE" />
-    <circle cx="164" cy="63" r="6" fill="#7F00FF" />
-    <circle cx="164" cy="137" r="6" fill="#E100FF" />
-    <circle cx="36" cy="137" r="6" fill="#38EF7D" />
+    <!-- Orbital Nodes (Four Pillars) -->
+    <circle cx="36" cy="63" r="6" fill="#3b82f6" />
+    <circle cx="164" cy="63" r="6" fill="#8b5cf6" />
+    <circle cx="164" cy="137" r="6" fill="#f43f5e" />
+    <circle cx="36" cy="137" r="6" fill="#10b981" />
 
     <!-- Central Scout Lens Core -->
-    <circle cx="100" cy="100" r="18" fill="url(#scoutGradient1)" opacity="0.9" filter="url(#glow)" />
-    <circle cx="100" cy="100" r="8" fill="#FFFFFF" />
+    <circle cx="100" cy="100" r="18" fill="#3b82f6" />
+    <circle cx="100" cy="100" r="8" fill="#ffffff" />
   </g>
 
   <!-- BRAND NAME & TYPOGRAPHY -->
@@ -67,8 +41,8 @@
           font-size="62" 
           font-weight="900" 
           letter-spacing="1.5" 
-          fill="#FFFFFF">
-      Meta<tspan fill="url(#scoutGradient1)">Scout</tspan>
+          fill="#ffffff">
+      Meta<tspan fill="#3b82f6">Scout</tspan>
     </text>
 
     <!-- Tagline: Host-Agnostic Universal Agentic Harness -->
@@ -77,7 +51,7 @@
           font-size="18" 
           font-weight="600" 
           letter-spacing="3" 
-          fill="url(#accentGlow)">
+          fill="#9ca3af">
       UNIVERSAL AGENTIC HARNESS PROTOCOL
     </text>
   </g>

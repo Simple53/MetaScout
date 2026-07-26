@@ -1,0 +1,20 @@
+{
+  "name": "metascout",
+  "version": "2.2.0",
+  "description": "Universal Agentic Harness Protocol & Multimodal Orchestration Standard",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "ai",
+    "agent",
+    "skill",
+    "plugin",
+    "harness",
+    "mcp",
+    "metascout"
+  ],
+  "author": "Simple53",
+  "license": "MIT"
+}
