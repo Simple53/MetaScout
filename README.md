@@ -3,10 +3,6 @@
 </p>
 
 <p align="center">
-  <strong>Universal Agentic Harness Protocol & Multimodal Orchestration Standard (v2.2)</strong>
-</p>
-
-<p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
   <a href="zh/README.md"><img src="https://img.shields.io/badge/文档-中文版-blue.svg" alt="Chinese Documentation"></a>
   <a href="HARNESS_SPEC.md"><img src="https://img.shields.io/badge/Protocol-v2.2_Superset-brightgreen.svg" alt="Protocol Version"></a>
