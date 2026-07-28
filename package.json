@@ -1,6 +1,6 @@
 {
   "name": "metascout",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Universal Agentic Harness Protocol & Multimodal Orchestration Standard",
   "main": "index.js",
   "scripts": {

@@ -1,6 +1,6 @@
 {
   "name": "MetaScout",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Universal Agentic Harness Protocol for Host-Agnostic autonomous research, pre-flight blueprinting, human-in-the-loop review, tool hot-mounting, and adaptive multimodal presentation.",
   "author": "Simple53",
   "type": "plugin",
