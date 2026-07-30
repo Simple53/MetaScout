@@ -9,7 +9,7 @@
 <p align="center">
   <a href="../README.md"><img src="https://img.shields.io/badge/Language-English-blue.svg" alt="English Documentation"></a>
   <a href="../LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache 2.0"></a>
-  <a href="../HARNESS_SPEC.md"><img src="https://img.shields.io/badge/协议规范-v2.2_Superset-brightgreen.svg" alt="Protocol Version"></a>
+  <a href="../HARNESS_SPEC.md"><img src="https://img.shields.io/badge/协议规范-v2.4_Superset-brightgreen.svg" alt="Protocol Version"></a>
 </p>
 
 ---
@@ -48,10 +48,11 @@
 └─────────────────────────────────────────────────────────────────────────┘
 ```
 
-1. **发现与审计 (Problem & Capability Discovery)**：捕捉显式技能触发词（"how do I do X", "find a skill"）与隐式能力/多模态缺口。
-2. **自主探究与 Quality Guard (Autonomous Research & Quality Guard)**：检索 `skills.sh`、Smithery、GitHub 及全网知识。应用 Quality & Security Guard（优先官方/高 Star 依赖），自合成独一无二的《Pre-flight 方案蓝图》。
-3. **人机协作通用门禁 (Human-in-the-Loop Gatekeeper)**：在执行安装或操作前，显式向用户展示方案蓝图与安全指标，经用户审阅批准后再推进。
-4. **沙盒热插拔与多模态自适应呈报 (Hot-Swappable Execution & Adaptive Presentation)**：在隔离沙盒中按需挂载工具，并根据任务领域自适应呈现富媒体结果（真实购买直达链接、可视化路线地图、AI 分镜图、交互 HTML 网页或 PPT 报告）。
+1. **发现与审计 (Problem & Capability Discovery)**：捕捉显式技能触发词（"how do I do X", "find a skill"）、隐式能力/多模态缺口，并检索 `memories/` 目录复用过往成功经验。
+2. **自主探究与 Quality Guard (Autonomous Research & Quality Guard)**：按 `PATH -> skills.sh -> Smithery -> npm/uv/GitHub` 顺序探究，评估质量安全，自合成《Pre-flight 方案蓝图》。
+3. **双模人机门禁与防逃逸 (Dual-Mode Gatekeeper & Anti-Escape)**：支持 GUI 弹窗交互 (`ask_question`) 与 CLI 文本硬停顿 (Turn-Halt，如 OpenCode)，严格禁止未经明确同意的自动假定授权。
+4. **`uv` 隔离执行、链接校验与视觉 QA (Execution, Verification & QA)**：强制使用 `uv venv` 隔离虚拟环境，所有外部链接进行双源真实性交叉比对（零猜测），并在富媒体交付前执行排版视觉 QA。
+5. **经验蒸馏与自适应进化 (Experience Distillation)**：对顺利完成的任务进行多维评分，将高分工作流提炼为轻量级 Subskill 卡片固化至 `memories/`。
 
 ---
 

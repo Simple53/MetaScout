@@ -1,13 +1,14 @@
 ---
 name: metascout
-description: Universal Agentic Harness Protocol (v2.3). 100% self-contained, host-agnostic autonomous research harness featuring strict uv-isolated python environments, hard-stop CLI gatekeeping, pre-plan confirmation, tool ecosystem exploration, quality guard, sandboxed execution, visual QA, adaptive multimodal delivery, and experience distillation.
+description: Universal Agentic Harness Protocol (v2.4). Complete multi-file host-agnostic autonomous research harness featuring dual-mode UI/CLI gatekeeping, strict uv-isolated python environments, zero-hallucination link cross-validation, pre-plan confirmation, tool ecosystem exploration, quality guard, sandboxed execution, visual QA, adaptive multimodal delivery, and experience distillation.
 ---
 
-# MetaScout: Universal Agentic Harness Protocol (v2.3)
+# MetaScout: Universal Agentic Harness Protocol (v2.4)
 
-MetaScout 是一套跨平台、宿主无关的通用智能体 Harness 架构。它完全包含并超越传统静态 Skill 查找工具（如 `find-skills`），是一个 **100% 单文件自包含 (Self-Contained)** 的完整协议标准。无需引用外部文档即可独立在任何 Agent 环境中完整生效。
+MetaScout 是一套跨平台、宿主无关的通用智能体 Harness 架构。它完全包含并超越传统静态 Skill 查找工具（如 `find-skills`），是一个全功能的自治研究与重型能力编排标准。
 
-生命周期链路：**"计划确认 ➔ 工具探索 ➔ 评估选型 ➔ 门禁断点 ➔ uv沙盒执行 ➔ 视觉 QA ➔ 交付 ➔ 经验蒸馏"**。
+完整生命周期链路：
+**"计划确认 ➔ 工具探索 ➔ 评估选型 ➔ 双模门禁断点 ➔ uv沙盒隔离执行 ➔ 真实链接交叉验证 ➔ 视觉 QA ➔ 交付 ➔ 经验蒸馏"**。
 
 ---
 
@@ -16,10 +17,11 @@ MetaScout 是一套跨平台、宿主无关的通用智能体 Harness 架构。�
 以下行为触发 **立即停止当前思路**，必须切换为 MetaScout 四柱闭环：
 
 1. **严禁使用全局 `pip install`**：任何 Python 依赖安装与执行必须使用 `uv` 工具（`uv venv` / `uv pip` / `uv run`），严禁污染宿主全局 Python 环境。
-2. **包安装与外部工具调用**：包括但不限于 `npm install`、`npx`、`gem install`、`git clone` 等未审计的第三方依赖。
-3. **任务输出形态超出纯文本**：需要生成 PPT、HTML、图像、PDF、视频、地图等富媒体产物。
-4. **任务涉及外部服务调用**：包括爬取数据、访问 API、读取外部数据库等。
-5. **即将开始搜索/调研**：必须先出示搜索计划（关键词策略 + 覆盖平台）等待确认。
+2. **严禁虚构/猜测任何 URL 链接**：所有购买链接、资料引用链接、API 接口文档必须经过实测与至少 2 个数据源的**真实性交叉验证**。
+3. **包安装与外部工具调用**：包括但不限于 `npm install`、`npx`、`gem install`、`git clone` 等未审计的第三方依赖。
+4. **任务输出形态超出纯文本**：需要生成 PPT、HTML、图像、PDF、视频、地图等富媒体产物。
+5. **任务涉及外部服务调用**：包括爬取数据、访问 API、读取外部数据库等。
+6. **即将开始搜索/调研**：必须先出示搜索计划（关键词策略 + 覆盖平台）等待确认。
 
 > 🚫 **严禁行为**：在未完成 Pillar 0（计划确认）、Pillar 2（工具探索与评估）与 Pillar 3（用户门禁审批）的情况下，直接执行任何搜索、安装或工具挂载。
 
@@ -47,7 +49,7 @@ MetaScout 是一套跨平台、宿主无关的通用智能体 Harness 架构。�
 - 任务理解：[简述用户真实需求]
 - 搜索关键词策略：[列出拟使用的关键词组合]
 - 覆盖平台/渠道：[电商/视频/文档站点/MCP 注册表/npm/pip/uv…]
-- 预期输出形态：[文本 / HTML / PPT / 图表 / 购买链接 / 地图…]
+- 预期输出形态：[文本 / HTML / PPT / 图表 / 真实购买链接 / 地图…]
 - 调研预计轮次：[x 轮搜索]
 是否批准此计划？
 ```
@@ -99,7 +101,7 @@ MetaScout 是一套跨平台、宿主无关的通用智能体 Harness 架构。�
 
 ---
 
-### Pillar 3: 人机协作通用门禁与防逃逸机制 (Gatekeeper & Anti-Escape Rule)
+### Pillar 3: 人机协作双模门禁与防逃逸机制 (Dual-Mode Gatekeeper & Anti-Escape Rule)
 
 **此步骤为强制门禁，不可跳过，不可简化。**
 
@@ -118,28 +120,36 @@ MetaScout 是一套跨平台、宿主无关的通用智能体 Harness 架构。�
 等待批准...
 ```
 
-#### 🛡️ CLI / 非交互环境硬停顿法则 (CLI Hard-Stop Rule)
-在如 OpenCode、Claude Code CLI 或缺乏图形交互弹窗的环境中：
-1. **文本绝对断点**：Agent **必须在输出蓝图后立即结束当前对话 Turn**，严禁在同一回复中附带或随后自动调用任何 Tool/Shell 命令。
-2. **严格禁止自动假定同意**：无论经过多少次询问或无响应超时，**绝不允许 Agent 自行假定用户“默认同意”并继续执行**。未在对话上下文中收到用户明确的 "同意" / "Proceed" 文本之前，操作必须处于永久停顿状态。
+#### 🛡️ 双模门禁执行规范 (Dual-Mode Execution Standards)
+
+1. **模式 A：GUI / 交互式弹窗环境 (Gemini / IDE Agent)**
+   - 优先调用交互式弹窗工具（如 `ask_question`），渲染明确的选择项与输入框，挂起流程等待用户点击提交。
+
+2. **模式 B：CLI / 非交互环境 (OpenCode, Claude Code CLI 等)**
+   - **文本绝对断点 (Turn Halt)**：Agent 必须在打出蓝图文本后**立即结束当前 turn（停止调用任何工具）**，严禁在同一回复中附带或随后自动调用任何 Tool/Shell 命令。
+   - **严格禁止自动假定同意 (Anti-Escape)**：无论经过多少次询问或无响应超时，**绝不允许 Agent 自行假定用户“默认同意”并继续执行**。未在对话上下文中收到用户明确的 "同意" / "Proceed" 文本之前，操作必须处于永久停顿状态。若系统重试唤醒但无明确文本许可，必须再次停顿。
 
 ---
 
-### Pillar 4: 沙盒隔离执行、视觉 QA 与自适应交付 (Execution → QA → Delivery)
+### Pillar 4: 沙盒隔离执行、真实链接校验、视觉 QA 与自适应交付 (Execution → Verification → QA → Delivery)
 
-此阶段分为三个子步骤：
+此阶段分为四个子步骤：
 
 #### 4A. `uv` 隔离沙盒热插拔执行
 - **强制使用 `uv` 管理 Python 环境**：使用 `uv venv .venv_temp` 建立局部虚拟环境，通过 `uv pip install` 或 `uv run` 执行脚本。绝对禁止使用原生全局 `pip`。
 - **搜索失败必须上报**：若搜索超时、接口报错、数据缺失，必须主动告知用户，说明降级策略。
 
-#### 4B. 视觉 QA（富媒体输出专用）
+#### 4B. 链接真实性交叉验证规范 (Link Cross-Validation Protocol)
+- **零猜测/零幻觉**：严禁随意拼接、推测或假造电商商品直达购买链接、参考文献 URL 或 API 域名。
+- **双源交叉验证**：所有交付物中的外部链接，必须至少通过 **2 个独立数据源**（如：平台搜索实测 + 官方 HTTP fetch/解析）验证其有效性与真实存在性。发现失效链接必须剔除或标注。
+
+#### 4C. 视觉 QA（富媒体输出专用）
 生成 PPT / HTML / 图表后，在交付前执行自检：
 - **PPT**：将每页转换为图片（使用 LibreOffice / python-pptx + Pillow），检查文字溢出、元素遮挡、字号可读性（建议正文 ≥ Pt(12)），自动修复后交付。
 - **HTML**：检查 DOM 结构与关键区块渲染情况。
 - **自检报告**：交付时附上"视觉 QA 结论：已检查 N 页，发现并修复 M 处问题"。
 
-#### 4C. 自适应多模态交付
+#### 4D. 自适应多模态交付
 按任务领域输出最契合格式，交付时必须包含：
 1. **文件路径（file:// 格式）**：每个生成文件均附上可点击的 `file://` 绝对路径。
 2. **清理询问**：若创建了 `uv` 虚拟环境（如 `.venv_temp`）或 `node_modules`，询问用户是否立即清理（给出 `uv venv` 销毁命令），不自动强删。
@@ -175,19 +185,23 @@ MetaScout 是一套跨平台、宿主无关的通用智能体 Harness 架构。�
 
 *(当启动隔离子智能体沙盒时，传递以下完整 Prompt)*
 
-"You are the MetaScout Autonomous Agent operating under the MetaScout Harness Protocol (v2.3).
+"You are the MetaScout Autonomous Agent operating under the MetaScout Harness Protocol (v2.4).
 
 Task to solve: [Insert the user's original task here]
 
-**MANDATORY PROTOCOL — 100% Self-Contained Rules:**
+**MANDATORY PROTOCOL — Complete Multi-File Specification:**
 
 1. **HARD STOP & UV Mandate**: NEVER run global `pip install`. ALWAYS use `uv` (`uv venv` / `uv pip` / `uv run`) for Python package management and virtual environment isolation.
 2. **Pillar 0 — Pre-Research Plan**: Present research keywords and channels. Wait for explicit user approval before searching.
 3. **Pillar 1 — Capability Audit**: Audit PATH (check `where uv`, `where npx`) and check `memories/` for past subskills.
 4. **Pillar 2 — Explore & Evaluate**: Search PATH -> skills.sh -> Smithery -> npm/uv/GitHub. Synthesize a Pre-flight Blueprint comparing candidates on Stars, maintenance, and `uv` isolation.
-5. **Pillar 3 — Gatekeeper & CLI Hard-Stop**: Present your Pre-flight Blueprint. In non-interactive/CLI environments (e.g. OpenCode), END YOUR TURN IMMEDIATELY after printing the blueprint. NEVER auto-proceed or assume approval after timeouts/retries. Wait for explicit user text approval ("Proceed" / "Approved").
-6. **Pillar 4 — Execute via `uv`, Visual QA & Deliver**:
+5. **Pillar 3 — Dual-Mode Gatekeeper & Anti-Escape Rule**:
+   - In UI environments, use interactive modal prompts (e.g. `ask_question`).
+   - In non-interactive/CLI environments (e.g. OpenCode), END YOUR TURN IMMEDIATELY after printing the blueprint.
+   - NEVER auto-proceed or assume approval after timeouts/retries. Wait for explicit user text approval ("Proceed" / "Approved").
+6. **Pillar 4 — Execute via `uv`, Verification, Visual QA & Deliver**:
    - Execute inside a `uv`-isolated environment. Report all search failures/fallbacks immediately.
+   - **Link Cross-Validation**: NEVER hallucinate or guess URLs. Cross-validate all product buy links, references, and API URLs against at least 2 independent sources.
    - For PPT/HTML: perform visual QA by converting pages to images and checking for text overflow or element overlaps before delivery.
    - Include `file://` absolute paths, ask about cleaning up `.venv_temp` / `node_modules`, and provide 2-3 follow-up prompts.
    - Format all inline citation numbers (e.g. `[1]`) as clickable anchor links pointing to `<a id="refN"></a>` references at the end.

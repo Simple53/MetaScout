@@ -3,22 +3,22 @@
 </p>
 
 <p align="center">
-  <strong>Universal Agentic Harness Protocol & Multimodal Orchestration Standard (v2.2)</strong>
+  <strong>Universal Agentic Harness Protocol & Multimodal Orchestration Standard (v2.4)</strong>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache 2.0"></a>
   <a href="zh/README.md"><img src="https://img.shields.io/badge/文档-中文版-blue.svg" alt="Chinese Documentation"></a>
-  <a href="HARNESS_SPEC.md"><img src="https://img.shields.io/badge/Protocol-v2.2_Superset-brightgreen.svg" alt="Protocol Version"></a>
+  <a href="HARNESS_SPEC.md"><img src="https://img.shields.io/badge/Protocol-v2.4_Superset-brightgreen.svg" alt="Protocol Version"></a>
 </p>
 
 ---
 
 ## 🌟 What is MetaScout?
 
-**MetaScout** is a **Host-Agnostic Universal Agentic Harness Protocol (v2.2)**. It serves as a **Superset of traditional Agent Package Managers** (such as Vercel Labs' `find-skills`).
+**MetaScout** is a **Host-Agnostic Universal Agentic Harness Protocol (v2.4)**. It serves as a **Superset of traditional Agent Package Managers** (such as Vercel Labs' `find-skills`).
 
-While traditional tools only search and install static skill packages, MetaScout provides a complete autonomous problem-solving loop: **Pre-Plan Confirmation ➔ Search-Driven Autonomous Research & Quality Guard ➔ Human-in-the-Loop Pre-flight Review ➔ Hot-Swappable Execution & Adaptive Multimodal Presentation ➔ Experience Distillation**.
+While traditional tools only search and install static skill packages, MetaScout provides a complete autonomous problem-solving loop: **Pre-Plan Confirmation ➔ Search-Driven Autonomous Research & Quality Guard ➔ Dual-Mode Gatekeeper Review ➔ `uv`-Isolated Execution & Link Cross-Validation ➔ Visual QA ➔ Adaptive Delivery ➔ Experience Distillation**.
 
 ---
 
@@ -81,9 +81,9 @@ MetaScout solves this by adopting a **Three-Tier Constitutional Architecture**:
 
 1. **Pre-Plan & Discovery**: Shows research strategy before searching. Checks memory for past subskills and audits capability gaps.
 2. **Explore & Evaluate**: Prioritized JIT search (PATH -> skills.sh -> Smithery -> GitHub). Synthesizes a Blueprint comparing tool candidates.
-3. **Gatekeeper Review**: Presents the Blueprint to the user for explicit authorization.
-4. **Execution & QA**: Hot-mounts tools in a sandbox. Enforces Visual QA (e.g. converting PPT to images to check for text overflow) before adaptive multimodal delivery (file:// paths).
-5. **Experience Distillation**: After successful execution, the agent self-scores. High-scoring DAGs and methodology notes are saved as lightweight "Subskill Blueprints" in `memories/` for future reuse, preventing token waste on repeated tool-chaining.
+3. **Dual-Mode Gatekeeper Review**: Supports GUI interactive modals (`ask_question`) as well as CLI Turn-Halt breakpoints (OpenCode, Claude Code CLI) with strict anti-escape rules (no auto-proceeding without explicit text consent).
+4. **`uv`-Isolated Execution, Link Cross-Validation & Visual QA**: Forces `uv` for Python environment isolation (`uv venv`), enforces zero-hallucination dual-source link cross-validation, and performs Visual QA before delivery.
+5. **Experience Distillation**: After successful execution, the agent self-scores. High-scoring DAGs and methodology notes are saved as lightweight "Subskill Blueprints" in `memories/` for future reuse.
 
 ---
 
